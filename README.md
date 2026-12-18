@@ -201,13 +201,15 @@ The production TopMed cluster (10 Elasticsearch nodes plus Kibana) is defined by
 
 On the server, `doc-comp-top-med-prod.yaml` is deployed as `docker-compose.yml` in the deployment directory. The Compose project name is `annoqtopmeddata`; the commands below pass it explicitly so they always act on the existing containers and volumes.
 
+The commands use `docker-compose` (the standalone Compose v2 binary), which is what the production server has installed. Where Compose is installed as a Docker plugin instead, `docker compose` (with a space) is equivalent. Compose v2 is required; the files do not work with Compose v1.
+
 ### Creating a new cluster
 
 1. Create the external network once: `docker network create elastic`
 2. Start with the bootstrap override:
 
    ```bash
-   docker compose -p annoqtopmeddata \
+   docker-compose -p annoqtopmeddata \
      -f doc-comp-top-med-prod.yaml \
      -f doc-comp-top-med-prod.bootstrap.yaml up -d
    ```
@@ -221,13 +223,13 @@ On the server, `doc-comp-top-med-prod.yaml` is deployed as `docker-compose.yml` 
 4. Start again **without** the override, before loading data. This recreates the nodes once and removes the bootstrap setting:
 
    ```bash
-   docker compose -p annoqtopmeddata -f doc-comp-top-med-prod.yaml up -d
+   docker-compose -p annoqtopmeddata -f doc-comp-top-med-prod.yaml up -d
    ```
 
 ### Operating an existing cluster
 
 ```bash
-docker compose -p annoqtopmeddata -f doc-comp-top-med-prod.yaml up -d
+docker-compose -p annoqtopmeddata -f doc-comp-top-med-prod.yaml up -d
 ```
 
 Never use the bootstrap override on a cluster that already holds data. `cluster.initial_master_nodes` is only for the first election of a new cluster; Elastic recommends removing it once the cluster has formed.

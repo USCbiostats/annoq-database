@@ -3,7 +3,7 @@
 # Adds cluster.initial_master_nodes to every node so a brand-new cluster can
 # elect its first master. Never use this on a cluster that already holds data.
 #
-#   docker compose -f doc-comp-top-med-prod.yaml \
+#   docker-compose -p annoqtopmeddata -f doc-comp-top-med-prod.yaml \
 #                  -f doc-comp-top-med-prod.bootstrap.yaml up -d
 #
 # Once the cluster is green, drop the setting by starting again without this
