@@ -189,3 +189,58 @@ Make sure to run run_job.sh first
 Ensure Elasticsearch is running and accessible.
 Validate the JSON format of your mappings and settings files.
 Check the logfile.log for any errors or warnings that occurred during indexing.
+
+## 2. Elasticsearch cluster (Docker Compose)
+
+The production TopMed cluster (10 Elasticsearch nodes plus Kibana) is defined by two files:
+
+| File | Use |
+| --- | --- |
+| `doc-comp-top-med-prod.yaml` | Normal operation of a cluster that already exists. |
+| `doc-comp-top-med-prod.bootstrap.yaml` | Override for the **first start of a new, empty cluster only**. Adds `cluster.initial_master_nodes` to every node. |
+
+On the server, `doc-comp-top-med-prod.yaml` is deployed as `docker-compose.yml` in the deployment directory. The Compose project name is `annoqtopmeddata`; the commands below pass it explicitly so they always act on the existing containers and volumes.
+
+### Creating a new cluster
+
+1. Create the external network once: `docker network create elastic`
+2. Start with the bootstrap override:
+
+   ```bash
+   docker compose -p annoqtopmeddata \
+     -f doc-comp-top-med-prod.yaml \
+     -f doc-comp-top-med-prod.bootstrap.yaml up -d
+   ```
+
+3. Wait until the cluster is green with 10 nodes:
+
+   ```bash
+   curl -s 'http://localhost:9200/_cluster/health?pretty'
+   ```
+
+4. Start again **without** the override, before loading data. This recreates the nodes once and removes the bootstrap setting:
+
+   ```bash
+   docker compose -p annoqtopmeddata -f doc-comp-top-med-prod.yaml up -d
+   ```
+
+### Operating an existing cluster
+
+```bash
+docker compose -p annoqtopmeddata -f doc-comp-top-med-prod.yaml up -d
+```
+
+Never use the bootstrap override on a cluster that already holds data. `cluster.initial_master_nodes` is only for the first election of a new cluster; Elastic recommends removing it once the cluster has formed.
+
+### Network exposure
+
+- Security is disabled (`xpack.security.enabled=false`), so Elasticsearch has no authentication.
+- For that reason Elasticsearch (9200, 9300) and Kibana (5601) are published on `127.0.0.1` only. Do not change them to `0.0.0.0`. Docker-published ports bypass `ufw`, so a host firewall does not protect them.
+- Everything that talks to Elasticsearch (the API, the loading scripts in `scripts/`) must run on the same host and use `http://localhost:9200`.
+- To use Kibana from your own machine, open an SSH tunnel and browse to `http://localhost:5601`:
+
+  ```bash
+  ssh -L 5601:localhost:5601 <user>@<server>
+  ```
+
+The same localhost-only port bindings apply to the development files `docker-compose.yml` and `docker-compose-cluster.yml`.

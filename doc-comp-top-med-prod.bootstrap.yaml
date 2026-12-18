@@ -1,0 +1,26 @@
+# FIRST START OF A NEW, EMPTY CLUSTER ONLY.
+#
+# Adds cluster.initial_master_nodes to every node so a brand-new cluster can
+# elect its first master. Never use this on a cluster that already holds data.
+#
+#   docker compose -f doc-comp-top-med-prod.yaml \
+#                  -f doc-comp-top-med-prod.bootstrap.yaml up -d
+#
+# Once the cluster is green, drop the setting by starting again without this
+# file. See "Elasticsearch cluster (Docker Compose)" in README.md.
+
+x-bootstrap: &bootstrap
+  environment:
+    - cluster.initial_master_nodes=es01,es02,es03,es04,es05,es06,es07,es08,es09,es10
+
+services:
+  es01: *bootstrap
+  es02: *bootstrap
+  es03: *bootstrap
+  es04: *bootstrap
+  es05: *bootstrap
+  es06: *bootstrap
+  es07: *bootstrap
+  es08: *bootstrap
+  es09: *bootstrap
+  es10: *bootstrap

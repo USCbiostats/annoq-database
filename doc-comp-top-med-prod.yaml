@@ -1,16 +1,27 @@
-name: Annoq TopMed Data
+# AnnoQ TopMed production Elasticsearch cluster (10 nodes + Kibana).
+#
+# This file is for a cluster that ALREADY EXISTS. To create a new, empty
+# cluster, layer doc-comp-top-med-prod.bootstrap.yaml on top for the first
+# start only. See "Elasticsearch cluster (Docker Compose)" in README.md.
+#
+# Security is disabled (xpack.security.enabled=false), so Elasticsearch and
+# Kibana are published on 127.0.0.1 only. Do not publish them on 0.0.0.0.
+#
+# Project name: Docker Compose normalised the former "Annoq TopMed Data" to
+# this value, so existing containers and volumes keep the same project.
+name: annoqtopmeddata
 
 services:
   es01:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.16.1
     container_name: es01
+    restart: unless-stopped
     mem_limit: 18g
     cpus: 2.0
     environment:
       - node.name=es01
       - cluster.name=es-docker-cluster
       - discovery.seed_hosts=es02,es03,es04,es05,es06,es07,es08,es09,es10
-      - cluster.initial_master_nodes=es01,es02,es03,es04,es05,es06,es07,es08,es09,es10
       - bootstrap.memory_lock=true
       - "ES_JAVA_OPTS=-Xms16g -Xmx16g"
       - xpack.security.enabled=false
@@ -23,19 +34,19 @@ services:
     networks:
       - elastic
     ports:
-      - 9200:9200
-      - 9300:9300
+      - 127.0.0.1:9200:9200
+      - 127.0.0.1:9300:9300
 
   es02:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.16.1
     container_name: es02
+    restart: unless-stopped
     mem_limit: 18g
     cpus: 2.0
     environment:
       - node.name=es02
       - cluster.name=es-docker-cluster
       - discovery.seed_hosts=es01,es03,es04,es05,es06,es07,es08,es09,es10
-      - cluster.initial_master_nodes=es01,es02,es03,es04,es05,es06,es07,es08,es09,es10
       - bootstrap.memory_lock=true
       - "ES_JAVA_OPTS=-Xms16g -Xmx16g"
       - xpack.security.enabled=false
@@ -51,13 +62,13 @@ services:
   es03:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.16.1
     container_name: es03
+    restart: unless-stopped
     mem_limit: 18g
     cpus: 2.0
     environment:
       - node.name=es03
       - cluster.name=es-docker-cluster
       - discovery.seed_hosts=es01,es02,es04,es05,es06,es07,es08,es09,es10
-      - cluster.initial_master_nodes=es01,es02,es03,es04,es05,es06,es07,es08,es09,es10
       - bootstrap.memory_lock=true
       - "ES_JAVA_OPTS=-Xms16g -Xmx16g"
       - xpack.security.enabled=false
@@ -74,13 +85,13 @@ services:
   es04:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.16.1
     container_name: es04
+    restart: unless-stopped
     mem_limit: 18g
     cpus: 2.0
     environment:
       - node.name=es04
       - cluster.name=es-docker-cluster
       - discovery.seed_hosts=es01,es02,es03,es05,es06,es07,es08,es09,es10
-      - cluster.initial_master_nodes=es01,es02,es03,es04,es05,es06,es07,es08,es09,es10
       - bootstrap.memory_lock=true
       - "ES_JAVA_OPTS=-Xms16g -Xmx16g"
       - xpack.security.enabled=false
@@ -96,13 +107,13 @@ services:
   es05:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.16.1
     container_name: es05
+    restart: unless-stopped
     mem_limit: 18g
     cpus: 2.0
     environment:
       - node.name=es05
       - cluster.name=es-docker-cluster
       - discovery.seed_hosts=es01,es02,es03,es04,es06,es07,es08,es09,es10
-      - cluster.initial_master_nodes=es01,es02,es03,es04,es05,es06,es07,es08,es09,es10
       - bootstrap.memory_lock=true
       - "ES_JAVA_OPTS=-Xms16g -Xmx16g"
       - xpack.security.enabled=false
@@ -119,13 +130,13 @@ services:
   es06:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.16.1
     container_name: es06
+    restart: unless-stopped
     mem_limit: 18g
     cpus: 2.0
     environment:
       - node.name=es06
       - cluster.name=es-docker-cluster
       - discovery.seed_hosts=es01,es02,es03,es04,es05,es07,es08,es09,es10
-      - cluster.initial_master_nodes=es01,es02,es03,es04,es05,es06,es07,es08,es09,es10
       - bootstrap.memory_lock=true
       - "ES_JAVA_OPTS=-Xms16g -Xmx16g"
       - xpack.security.enabled=false
@@ -142,13 +153,13 @@ services:
   es07:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.16.1
     container_name: es07
+    restart: unless-stopped
     mem_limit: 18g
     cpus: 2.0
     environment:
       - node.name=es07
       - cluster.name=es-docker-cluster
       - discovery.seed_hosts=es01,es02,es03,es04,es05,es06,es08,es09,es10
-      - cluster.initial_master_nodes=es01,es02,es03,es04,es05,es06,es07,es08,es09,es10
       - bootstrap.memory_lock=true
       - "ES_JAVA_OPTS=-Xms16g -Xmx16g"
       - xpack.security.enabled=false
@@ -165,13 +176,13 @@ services:
   es08:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.16.1
     container_name: es08
+    restart: unless-stopped
     mem_limit: 18g
     cpus: 2.0
     environment:
       - node.name=es08
       - cluster.name=es-docker-cluster
       - discovery.seed_hosts=es01,es02,es03,es04,es05,es06,es07,es09,es10
-      - cluster.initial_master_nodes=es01,es02,es03,es04,es05,es06,es07,es08,es09,es10
       - bootstrap.memory_lock=true
       - "ES_JAVA_OPTS=-Xms16g -Xmx16g"
       - xpack.security.enabled=false
@@ -188,13 +199,13 @@ services:
   es09:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.16.1
     container_name: es09
+    restart: unless-stopped
     mem_limit: 18g
     cpus: 2.0
     environment:
       - node.name=es09
       - cluster.name=es-docker-cluster
       - discovery.seed_hosts=es01,es02,es03,es04,es05,es06,es07,es08,es10
-      - cluster.initial_master_nodes=es01,es02,es03,es04,es05,es06,es07,es08,es09,es10
       - bootstrap.memory_lock=true
       - "ES_JAVA_OPTS=-Xms16g -Xmx16g"
       - xpack.security.enabled=false
@@ -211,13 +222,13 @@ services:
   es10:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.16.1
     container_name: es10
+    restart: unless-stopped
     mem_limit: 18g
     cpus: 2.0
     environment:
       - node.name=es10
       - cluster.name=es-docker-cluster
       - discovery.seed_hosts=es01,es02,es03,es04,es05,es06,es07,es08,es09
-      - cluster.initial_master_nodes=es01,es02,es03,es04,es05,es06,es07,es08,es09,es10
       - bootstrap.memory_lock=true
       - "ES_JAVA_OPTS=-Xms16g -Xmx16g"
       - xpack.security.enabled=false
@@ -235,10 +246,11 @@ services:
   kibana:
     image: docker.elastic.co/kibana/kibana:8.16.1
     container_name: kibana
+    restart: unless-stopped
     mem_limit: 4g
     cpus: 0.8
     ports:
-      - "5601:5601"
+      - "127.0.0.1:5601:5601"
     networks:
       - elastic
     environment:
